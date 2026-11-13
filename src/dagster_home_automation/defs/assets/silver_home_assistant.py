@@ -25,6 +25,7 @@ def _versions_asset(name: str, key: str, tracked: list[str], raw_key: str | None
         name=name,
         key_prefix=["home-assistant", "silver"],
         group_name="home_automation",
+        kinds={"s3", "deltalake"},
         io_manager_key="home_assistant_io_manager",
         automation_condition=AutomationCondition.eager(),
         ins={"snapshots": AssetIn(key=AssetKey(["home-assistant", "raw", name]))},
@@ -93,6 +94,7 @@ area_versions, area_versions_are_well_formed = _versions_asset("areas", key="are
 @asset(
     key_prefix=["home-assistant", "silver"],
     group_name="home_automation",
+    kinds={"s3", "deltalake"},
     io_manager_key="home_assistant_io_manager",
     partitions_def=_ENTITY_HISTORY_PARTITIONS,
     metadata={"partition_expr": "partition_day"},

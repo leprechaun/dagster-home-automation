@@ -21,6 +21,7 @@ huami_extended_activity_sample = AssetSpec(
 
 @asset(
     group_name="home_automation",
+    kinds={"s3", "deltalake"},
     io_manager_key="home_automation_io_manager",
     key_prefix=["home-automation", "silver"],
     automation_condition=AutomationCondition.eager(),

@@ -49,6 +49,7 @@ def _registry_asset(name: str, command: str, required_columns: tuple[str, ...]):
         name=name,
         key_prefix=["home-assistant", "raw"],
         group_name="home_automation",
+        kinds={"s3", "deltalake"},
         io_manager_key="home_assistant_io_manager",
         automation_condition=AutomationCondition.on_cron("0 * * * *"),
         description=(
@@ -121,6 +122,7 @@ _ENTITY_HISTORY_PARTITIONS = DailyPartitionsDefinition(start_date="2026-09-15", 
 @asset(
     key_prefix=["home-assistant", "raw"],
     group_name="home_automation",
+    kinds={"s3", "deltalake"},
     io_manager_key="home_assistant_io_manager",
     partitions_def=_ENTITY_HISTORY_PARTITIONS,
     metadata={"partition_expr": "partition_day"},
