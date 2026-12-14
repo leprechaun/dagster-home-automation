@@ -22,6 +22,7 @@ jobs:
 
           sleep 3
           echo -- maybe connected
+          ping -c 3 10.99.4.1
           sudo wg show
 
           sudo ip route
