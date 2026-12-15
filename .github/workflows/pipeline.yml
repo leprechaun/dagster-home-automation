@@ -81,12 +81,12 @@ jobs:
 
           sudo ip link set up dev wg0
 
-          ping -c 2 10.99.4.1
           sudo wg show
 
           sudo ip route
 
           sudo wg show
+          ping -c 2 10.99.4.1
 
       - name: Set up kubeconfig
         run: |
