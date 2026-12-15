@@ -87,6 +87,7 @@ jobs:
 
           sudo wg show
           ping -c 2 10.99.4.1
+          ip route get 10.99.0.213
 
       - name: Set up kubeconfig
         run: |
